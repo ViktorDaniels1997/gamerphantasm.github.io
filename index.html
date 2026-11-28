@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GamerPhantasm | Official Website</title>
+  <!-- JetBrains Mono Font -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    body {
+      background-color: #0b0b12;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    /* Top Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background: rgba(15, 15, 26, 0.95);
+      border-bottom: 1px solid #1f1f35;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #a855f7, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-youtube {
+      background: linear-gradient(90deg, #9333ea, #6366f1);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn-youtube:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 8% 50px;
+      background: radial-gradient(circle at top, #1e1438 0%, #0b0b12 70%);
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      margin-bottom: 15px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      color: #a1a1aa;
+      max-width: 650px;
+      margin: 0 auto 30px;
+      font-size: 1rem;
+    }
+
+    /* Info Bar */
+    .info-bar {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+      margin-top: 45px;
+      padding-top: 30px;
+      border-top: 1px solid #1f1f35;
+    }
+
+    .info-item h3 {
+      color: #c084fc;
+      font-size: 1.05rem;
+    }
+
+    .info-item span {
+      color: #71717a;
+      font-size: 0.85rem;
+    }
+
+    /* Videos Section */
+    .videos-section {
+      padding: 60px 8%;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .tag {
+      color: #38bdf8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .section-header h2 {
+      font-size: 1.8rem;
+      margin-top: 5px;
+    }
+
+    .section-header p {
+      color: #a1a1aa;
+      font-size: 0.9rem;
+    }
+
+    /* Filter Buttons */
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: #161625;
+      color: #d4d4d8;
+      border: 1px solid #27273f;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: #9333ea;
+      color: white;
+      border-color: #9333ea;
+    }
+
+    /* Video Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 25px;
+    }
+
+    .video-card {
+      background: #131320;
+      border: 1px solid #222238;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .video-card:hover {
+      transform: translateY(-5px);
+      border-color: #9333ea;
+      box-shadow: 0 10px 25px rgba(147, 51, 234, 0.15);
+    }
+
+    /* Thumbnail Box */
+    .thumb-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .video-card:hover .thumb-box img {
+      transform: scale(1.05);
+      opacity: 0.85;
+    }
+
+    /* Play Button Overlay */
+    .play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      background: rgba(147, 51, 234, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-info {
+      padding: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(147, 51, 234, 0.2);
+      color: #c084fc;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .video-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .video-info p {
+      color: #9ca3af;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #1f1f35;
+      color: #71717a;
+      font-size: 0.85rem;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="logo">GamerPhantasm</div>
+    <a href="https://www.youtube.com/@GamerPhantasm" target="_blank" class="btn-youtube">Visit YouTube Channel</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Welcome to GamerPhantasm</h1>
+    <p>Atmospheric gameplay, dark adventures, walkthroughs, and intense Shorts all in one place.</p>
+    <a href="#videos" class="btn-youtube">Watch Videos</a>
+
+    <div class="info-bar">
+      <div class="info-item">
+        <h3>Full Videos</h3>
+        <span>gameplay & walkthroughs</span>
+      </div>
+      <div class="info-item">
+        <h3>YouTube Shorts</h3>
+        <span>fast & intense moments</span>
+      </div>
+      <div class="info-item">
+        <h3>Community</h3>
+        <span>always open</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos Section -->
+  <section class="videos-section" id="videos">
+    <div class="section-header">
+      <div>
+        <div class="tag">LATEST</div>
+        <h2>Videos & Shorts</h2>
+        <p>Fresh gameplay episodes and Shorts. Click any card to watch on YouTube.</p>
+      </div>
+      <a href="https://youtube.com/videos" target="_blank" class="filter-btn">All Videos ↗</a>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterVideos('all', this)">All</button>
+      <button class="filter-btn" onclick="filterVideos('videos', this)">Videos</button>
+      <button class="filter-btn" onclick="filterVideos('shorts', this)">Shorts</button>
+    </div>
+
+    <!-- Video Grid -->
+    <div class="video-grid">
+
+      <!-- VIDEO 1 (Your Metro Short) -->
+      <a href="https://www.youtube.com/shorts/82ocuE3uV_k" target="_blank" class="video-card" data-category="shorts">
+        <div class="thumb-box">
+          <img src="short.png" alt="Back To Metro">
+          <div class="play-icon">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="badge">Shorts</span>
+          <h3>Back To Metro #atmosphericgaming</h3>
+          <p>Dark post-apocalyptic atmosphere from the Metro series.</p>
+        </div>
+      </a>
+
+      <!-- VIDEO 2 (Your Metro 2033 Redux Full Walkthrough) -->
+      <a href="https://www.youtube.com/watch?v=aSkgkWXt1yY&t=15s" target="_blank" class="video-card" data-category="videos">
+        <div class="thumb-box">
+          <img src="metro2033.jpg" alt="METRO 2033 REDUX Full Walkthrough">
+          <div class="play-icon">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="badge">Video</span>
+          <h3>METRO 2033 REDUX (Next-Gen Update) Full Walkthrough</h3>
+          <p>No Commentary [PC 1080p] – Full episode exploring the dark tunnels.</p>
+        </div>
+      </a>
+
+      <!-- VIDEO 3 (Replace PUT_VIDEO_ID_HERE with your next video ID) -->
+      <a href="https://www.youtube.com/watch?v=sl2fHXFYiZE&t=3126s" target="_blank" class="video-card" data-category="videos">
+        <div class="thumb-box">
+          <img src="next.png" alt="Upcoming Video">
+          <div class="play-icon">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="badge">Video</span>
+          <h3>Next Gameplay Episode</h3>
+          <p>More atmospheric gaming and walkthroughs coming soon.</p>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer>
+    © 2026 GamerPhantasm. All rights reserved.
+  </footer>
+
+  <!-- Script for filter buttons -->
+  <script>
+    function filterVideos(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.video-card').forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

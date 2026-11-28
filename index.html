@@ -162,10 +162,17 @@
 
     /* Video Grid */
     .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 25px;
-    }
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+@media (max-width: 900px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 
     .video-card {
       background: #131320;
@@ -379,10 +386,50 @@
         </div>
         <div class="video-info">
           <span class="badge">Video</span>
-          <h3>Next Gameplay Episode</h3>
-          <p>More atmospheric gaming and walkthroughs coming soon.</p>
+          <h3>Cyberpunk 2077 Walkthrough</h3>
+          <p>Exploring the neon streets and atmospheric districts.</p>
         </div>
       </a>
+
+            <!-- VIDEO 4 -->
+      <a href="https://www.youtube.com/watch?v=FecmVfUslVQ target="_blank" class="video-card" data-category="videos">
+        <div class="thumb-box">
+          <img src="lastlight.jpg" alt="Metro Last Light Redux">
+          <div class="play-icon">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="badge">Video</span>
+          <h3>Metro: Last Light Redux Walkthrough</h3>
+          <p>Continuing the journey through the dark post-apocalyptic tunnels.</p>
+        </div>
+      </a>
+
+      <!-- VIDEO 5 -->
+      <a href="https://www.youtube.com/watch?v=YD03QMiHGus" target="_blank" class="video-card" data-category="videos">
+        <div class="thumb-box">
+          <img src="exodus.jpg" alt="Atmospheric Gaming Short">
+          <div class="play-icon">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="badge">Video</span>
+          <h3>Metro: Exodus Walkthrough</h3>
+          <p>Continuing the journey through the dark post-apocalyptic tunnels.</p>
+        </div>
+      </a>
+
+      <!-- VIDEO 6 -->
+      <a href="https://www.youtube.com/watch?v=vMEf6tmNTQY" target="_blank" class="video-card" data-category="videos">
+        <div class="thumb-box">
+          <img src="cod.jpeg" alt="Gameplay Walkthrough">
+          <div class="play-icon">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="badge">Video</span>
+          <h3>Call of Duty 4 Modern Warfare</h3>
+          <p>Exploring the neon streets and atmospheric districts.</p>
+        </div>
+      </a>
+
 
     </div>
   </section>
